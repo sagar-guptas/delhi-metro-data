@@ -1,0 +1,32 @@
+{
+  "version": "2026.12.5",
+  "minAppVersion": "1.0.0",
+  "publishedAt": "2026-12-23T21:01:55+05:30",
+  "releaseNotes": "Audited & corrected Inderlok, Kirti Nagar, Dwarka Sec 21, Azadpur, NSP, Mayur Vihar Ph-1, Anand Vihar, Karkar Duma, and Welcome platform numbers.",
+  "packs": {
+    "timetable": {
+      "version": "2026.12.5",
+      "url": "./timetable-pack.json",
+      "hash": "fceae162b89f",
+      "sizeBytes": 1956
+    },
+    "fares": {
+      "version": "2026.12.5",
+      "url": "./fares-pack.json",
+      "hash": "64b38c51085f",
+      "sizeBytes": 1158
+    },
+    "alerts": {
+      "version": "2026.12.5",
+      "url": "./alerts-pack.json",
+      "hash": "d41e150d8c3c",
+      "sizeBytes": 1181
+    },
+    "network": {
+      "version": "2026.12.5",
+      "url": "./network-pack.json",
+      "hash": "b744e090e4f8",
+      "sizeBytes": 166343
+    }
+  }
+}

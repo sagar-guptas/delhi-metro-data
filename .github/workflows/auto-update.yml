@@ -1,0 +1,42 @@
+name: Update Delhi Metro Data Feed
+
+on:
+  schedule:
+    # Run every Sunday at 03:00 IST (21:30 UTC Saturday)
+    - cron: "30 21 * * 6"
+  workflow_dispatch:
+  push:
+    paths:
+      - "*-pack.json"
+
+permissions:
+  contents: write
+
+jobs:
+  update-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync GTFS (if DTS_API_TOKEN is set) & rebuild manifest hashes
+        env:
+          DTS_API_TOKEN: ${{ secrets.DTS_API_TOKEN }}
+        run: python scripts/update_manifest.py
+
+      - name: Commit & push updated feed if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "delhi-metro-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add manifest.json timetable-pack.json fares-pack.json alerts-pack.json network-pack.json
+            git commit -m "chore: update metro data feed"
+            git push
+          else
+            echo "No changes to commit."
+          fi
